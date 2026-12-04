@@ -1,0 +1,78 @@
+{
+  "tune_queries": 115,
+  "test_queries": 48,
+  "aggregation": "max",
+  "tune_accuracy_by_aggregation": {
+    "max": 0.93,
+    "mean": 0.93
+  },
+  "threshold": 0.0,
+  "tune_accuracy": 0.93,
+  "test_accuracy": 0.938,
+  "test_accuracy_without_threshold": 0.938,
+  "per_route_test": {
+    "faq": {
+      "precision": 0.944,
+      "recall": 0.944,
+      "n": 18
+    },
+    "product_search": {
+      "precision": 0.9,
+      "recall": 1.0,
+      "n": 18
+    },
+    "small_talk": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "n": 6
+    },
+    "none": {
+      "precision": 1.0,
+      "recall": 0.667,
+      "n": 6
+    }
+  },
+  "confusion_matrix_test": {
+    "faq": {
+      "faq": 17,
+      "product_search": 0,
+      "small_talk": 0,
+      "none": 1
+    },
+    "product_search": {
+      "faq": 1,
+      "product_search": 18,
+      "small_talk": 0,
+      "none": 1
+    },
+    "small_talk": {
+      "faq": 0,
+      "product_search": 0,
+      "small_talk": 6,
+      "none": 0
+    },
+    "none": {
+      "faq": 0,
+      "product_search": 0,
+      "small_talk": 0,
+      "none": 4
+    }
+  },
+  "test_errors": [
+    {
+      "query": "I want my money back for this shirt",
+      "actual": "faq",
+      "predicted": "product_search"
+    },
+    {
+      "query": "give me tips to lose weight",
+      "actual": "none",
+      "predicted": "faq"
+    },
+    {
+      "query": "which laptop brand is the best company to work for",
+      "actual": "none",
+      "predicted": "product_search"
+    }
+  ]
+}

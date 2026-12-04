@@ -1,0 +1,26 @@
+question,gold_sql
+How many products are in the Footwear category?,SELECT COUNT(*) FROM products WHERE category = 'Footwear'
+How many wrist watches do you sell?,SELECT COUNT(*) FROM products WHERE subcategory = 'Wrist Watches'
+What is the average sale price of women's footwear?,SELECT ROUND(AVG(sale_price)) FROM products WHERE subcategory = 'Women''s Footwear'
+What is the cheapest product in the store?,SELECT name FROM products ORDER BY sale_price ASC LIMIT 1
+What is the most expensive watch?,SELECT name FROM products WHERE category = 'Watches' ORDER BY sale_price DESC LIMIT 1
+Show the 5 cheapest sports shoes,SELECT name FROM products WHERE product_type = 'Sports Shoes' ORDER BY sale_price ASC LIMIT 5
+List the 5 casual shoes with the biggest discount,SELECT name FROM products WHERE product_type = 'Casual Shoes' ORDER BY discount_pct DESC LIMIT 5
+How many products have a 5 star rating?,SELECT COUNT(*) FROM products WHERE rating = 5
+How many Puma products are there?,SELECT COUNT(*) FROM products WHERE brand LIKE '%puma%' OR name LIKE 'puma%'
+How many tablet accessories cost less than 300 rupees?,SELECT COUNT(*) FROM products WHERE subcategory = 'Tablet Accessories' AND sale_price < 300
+What is the average discount on jewellery?,SELECT ROUND(AVG(discount_pct)) FROM products WHERE category = 'Jewellery'
+Which category has the most products?,SELECT category FROM products GROUP BY category ORDER BY COUNT(*) DESC LIMIT 1
+How many different categories are there?,SELECT COUNT(DISTINCT category) FROM products
+How many heels cost under 1000?,SELECT COUNT(*) FROM products WHERE product_type = 'Heels' AND sale_price < 1000
+What is the highest discount percentage in the Clothing category?,SELECT MAX(discount_pct) FROM products WHERE category = 'Clothing'
+Show the 3 most expensive products in Computers,SELECT name FROM products WHERE category = 'Computers' ORDER BY sale_price DESC LIMIT 3
+How many products in Kitchen & Dining are priced between 500 and 1000?,SELECT COUNT(*) FROM products WHERE category = 'Kitchen & Dining' AND sale_price BETWEEN 500 AND 1000
+What is the average price of men's footwear?,SELECT ROUND(AVG(sale_price)) FROM products WHERE subcategory = 'Men''s Footwear'
+How many products have no rating?,SELECT COUNT(*) FROM products WHERE rating IS NULL
+Show the 5 cheapest wrist watches,SELECT name FROM products WHERE subcategory = 'Wrist Watches' ORDER BY sale_price ASC LIMIT 5
+How many products are sold at a discount of 50% or more?,SELECT COUNT(*) FROM products WHERE discount_pct >= 50
+What is the total number of products in Baby Care?,SELECT COUNT(*) FROM products WHERE category = 'Baby Care'
+Which subcategory of Footwear has the most products?,SELECT subcategory FROM products WHERE category = 'Footwear' GROUP BY subcategory ORDER BY COUNT(*) DESC LIMIT 1
+What is the average sale price across all products?,SELECT ROUND(AVG(sale_price)) FROM products
+How many formal shoes are there?,SELECT COUNT(*) FROM products WHERE product_type = 'Formal Shoes'
