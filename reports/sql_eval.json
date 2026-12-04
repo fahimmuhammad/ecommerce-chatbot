@@ -1,0 +1,157 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "questions": 25,
+  "execution_accuracy": 0.92,
+  "cases": [
+    {
+      "question": "How many products are in the Footwear category?",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS n_products FROM products WHERE category = 'Footwear'",
+      "error": null
+    },
+    {
+      "question": "How many wrist watches do you sell?",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS n_products FROM products WHERE subcategory = 'Wrist Watches'",
+      "error": null
+    },
+    {
+      "question": "What is the average sale price of women's footwear?",
+      "correct": false,
+      "sql": "SELECT AVG(sale_price) AS avg_sale_price FROM products WHERE category = 'Footwear' AND subcategory LIKE '%women%'",
+      "error": null
+    },
+    {
+      "question": "What is the cheapest product in the store?",
+      "correct": true,
+      "sql": "SELECT name, brand, sale_price, retail_price, discount_pct, rating, url FROM products ORDER BY sale_price ASC LIMIT 1",
+      "error": null
+    },
+    {
+      "question": "What is the most expensive watch?",
+      "correct": true,
+      "sql": "SELECT name, brand, sale_price, retail_price, discount_pct, rating, url FROM products WHERE category = 'Watches' ORDER BY sale_price DESC LIMIT 1",
+      "error": null
+    },
+    {
+      "question": "Show the 5 cheapest sports shoes",
+      "correct": true,
+      "sql": "SELECT name, brand, sale_price, retail_price, discount_pct, rating, url FROM products WHERE category = 'Footwear' AND product_type = 'Sports Shoes' ORDER BY sale_price ASC LIMIT 5",
+      "error": null
+    },
+    {
+      "question": "List the 5 casual shoes with the biggest discount",
+      "correct": true,
+      "sql": "SELECT name, brand, sale_price, retail_price, discount_pct, rating, url FROM products WHERE category = 'Footwear' AND product_type = 'Casual Shoes' ORDER BY discount_pct DESC LIMIT 5",
+      "error": null
+    },
+    {
+      "question": "How many products have a 5 star rating?",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS n_products FROM products WHERE rating = 5",
+      "error": null
+    },
+    {
+      "question": "How many Puma products are there?",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS n_products FROM products WHERE (brand LIKE '%puma%' OR name LIKE 'puma%')",
+      "error": null
+    },
+    {
+      "question": "How many tablet accessories cost less than 300 rupees?",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS n_products FROM products WHERE category = 'Mobiles & Accessories' AND (subcategory LIKE '%tablet%' OR name LIKE '%tablet%') AND sale_price < 300",
+      "error": null
+    },
+    {
+      "question": "What is the average discount on jewellery?",
+      "correct": true,
+      "sql": "SELECT AVG(discount_pct) AS avg_discount FROM products WHERE category = 'Jewellery'",
+      "error": null
+    },
+    {
+      "question": "Which category has the most products?",
+      "correct": true,
+      "sql": "SELECT category, COUNT(*) AS product_count FROM products GROUP BY category ORDER BY product_count DESC LIMIT 1",
+      "error": null
+    },
+    {
+      "question": "How many different categories are there?",
+      "correct": true,
+      "sql": "SELECT COUNT(DISTINCT category) AS n_categories FROM products",
+      "error": null
+    },
+    {
+      "question": "How many heels cost under 1000?",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS n_products FROM products WHERE product_type = 'Heels' AND sale_price < 1000",
+      "error": null
+    },
+    {
+      "question": "What is the highest discount percentage in the Clothing category?",
+      "correct": true,
+      "sql": "SELECT MAX(discount_pct) AS max_discount FROM products WHERE category = 'Clothing'",
+      "error": null
+    },
+    {
+      "question": "Show the 3 most expensive products in Computers",
+      "correct": true,
+      "sql": "SELECT name, brand, sale_price, retail_price, discount_pct, rating, url FROM products WHERE category = 'Computers' ORDER BY sale_price DESC LIMIT 3",
+      "error": null
+    },
+    {
+      "question": "How many products in Kitchen & Dining are priced between 500 and 1000?",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS n_products FROM products WHERE category = 'Kitchen & Dining' AND sale_price BETWEEN 500 AND 1000",
+      "error": null
+    },
+    {
+      "question": "What is the average price of men's footwear?",
+      "correct": false,
+      "sql": "SELECT AVG(sale_price) AS avg_price FROM products WHERE category = 'Footwear' AND subcategory LIKE '%Men%'",
+      "error": null
+    },
+    {
+      "question": "How many products have no rating?",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS n_products FROM products WHERE rating IS NULL",
+      "error": null
+    },
+    {
+      "question": "Show the 5 cheapest wrist watches",
+      "correct": true,
+      "sql": "SELECT name, brand, sale_price, retail_price, discount_pct, rating, url FROM products WHERE subcategory = 'Wrist Watches' ORDER BY sale_price ASC LIMIT 5",
+      "error": null
+    },
+    {
+      "question": "How many products are sold at a discount of 50% or more?",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS n_products FROM products WHERE discount_pct >= 50",
+      "error": null
+    },
+    {
+      "question": "What is the total number of products in Baby Care?",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS n_products FROM products WHERE category = 'Baby Care'",
+      "error": null
+    },
+    {
+      "question": "Which subcategory of Footwear has the most products?",
+      "correct": true,
+      "sql": "SELECT subcategory, COUNT(*) AS n_products FROM products WHERE category = 'Footwear' GROUP BY subcategory ORDER BY n_products DESC LIMIT 1",
+      "error": null
+    },
+    {
+      "question": "What is the average sale price across all products?",
+      "correct": true,
+      "sql": "SELECT AVG(sale_price) AS avg_sale_price FROM products",
+      "error": null
+    },
+    {
+      "question": "How many formal shoes are there?",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS n_products FROM products WHERE product_type = 'Formal Shoes'",
+      "error": null
+    }
+  ]
+}

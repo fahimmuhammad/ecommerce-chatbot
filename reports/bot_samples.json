@@ -1,0 +1,51 @@
+[
+  {
+    "message": "Hi there!",
+    "route": "small_talk",
+    "answer": "Hello! How can I help you with your shopping today?",
+    "sql": null,
+    "rows": null
+  },
+  {
+    "message": "How long does a refund take?",
+    "route": "faq",
+    "answer": "Refunds are processed after a quality check and usually return to your original payment method within 5‑7 business days. If you used the ShopSmart Wallet, the refund is instant, and Cash on Delivery orders are credited back to your bank account or wallet.",
+    "sql": null,
+    "rows": null
+  },
+  {
+    "message": "Can I pay with cash when the parcel arrives?",
+    "route": "faq",
+    "answer": "Yes, you can pay with cash when the parcel arrives (Cash on Delivery) for orders up to ₹50,000 at serviceable PIN codes, with a ₹10 handling fee. Let us know if you need any help with your order!",
+    "sql": null,
+    "rows": null
+  },
+  {
+    "message": "Show me Puma casual shoes under 2500",
+    "route": "product_search",
+    "answer": "No products matched your criteria. Try broadening your price range or removing some filters.",
+    "sql": "SELECT name, brand, sale_price, retail_price, discount_pct, rating, url FROM products WHERE category = 'Footwear' AND product_type = 'Casual Shoes' AND (brand LIKE '%puma%' OR name LIKE 'puma%') AND sale_price < 2500 ORDER BY sale_price ASC LIMIT 10",
+    "rows": 0
+  },
+  {
+    "message": "Which wrist watches have the biggest discount?",
+    "route": "product_search",
+    "answer": "The “SVM Navratri Special 7 Analog Watch – For Girls, Women” has the biggest discount at 90.2 % (sale price ₹244, retail ₹2,499).",
+    "sql": "SELECT name, brand, sale_price, retail_price, discount_pct, rating, url FROM products WHERE subcategory = 'Wrist Watches' AND discount_pct IS NOT NULL ORDER BY discount_pct DESC LIMIT 10",
+    "rows": 10
+  },
+  {
+    "message": "How many products are in the Footwear category?",
+    "route": "product_search",
+    "answer": "There are 1,225 products in the Footwear category.",
+    "sql": "SELECT COUNT(*) AS n_products FROM products WHERE category = 'Footwear'",
+    "rows": 1
+  },
+  {
+    "message": "What is the capital of France?",
+    "route": "out_of_scope",
+    "answer": "I can help with ShopSmart orders, policies and products, but not with that. Try asking about returns, delivery, or something like 'running shoes under ₹2000'.",
+    "sql": null,
+    "rows": null
+  }
+]
