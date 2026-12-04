@@ -18,7 +18,7 @@ MESSAGES = [
     "Hi there!",
     "How long does a refund take?",
     "Can I pay with cash when the parcel arrives?",
-    "Show me Puma casual shoes under 2500",
+    "Show me sports shoes under 1000",
     "Which wrist watches have the biggest discount?",
     "How many products are in the Footwear category?",
     "What is the capital of France?",

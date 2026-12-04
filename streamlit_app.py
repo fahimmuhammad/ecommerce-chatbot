@@ -31,7 +31,7 @@ ROUTE_BADGE = {
 }
 EXAMPLES = [
     "What is your return policy?",
-    "Show me Puma casual shoes under 2500",
+    "Show me sports shoes under 1000",
     "Which women's watches have the biggest discount?",
     "Do you deliver outside India?",
     "How many products are there in the Footwear category?",
