@@ -2,7 +2,7 @@
   {
     "message": "Hi there!",
     "route": "small_talk",
-    "answer": "Hello! How can I help you with your shopping today?",
+    "answer": "Hello! How can I assist you with your shopping today?",
     "sql": null,
     "rows": null
   },
@@ -21,17 +21,17 @@
     "rows": null
   },
   {
-    "message": "Show me Puma casual shoes under 2500",
+    "message": "Show me sports shoes under 1000",
     "route": "product_search",
-    "answer": "No products matched your criteria. Try broadening your price range or removing some filters.",
-    "sql": "SELECT name, brand, sale_price, retail_price, discount_pct, rating, url FROM products WHERE category = 'Footwear' AND product_type = 'Casual Shoes' AND (brand LIKE '%puma%' OR name LIKE 'puma%') AND sale_price < 2500 ORDER BY sale_price ASC LIMIT 10",
-    "rows": 0
+    "answer": "Here are some sports shoes under ₹1,000: ETHICS Running Shoes – ₹298, BAAJ Running Shoes – ₹444, Select Sporty Walking Shoes – ₹449, Vector X Fusion White Blue Football Shoes – ₹498, and ADIWALK ATOM Running Shoes – ₹599.",
+    "sql": "SELECT name, brand, sale_price, retail_price, discount_pct, rating, url FROM products WHERE category = 'Footwear' AND product_type = 'Sports Shoes' AND sale_price < 1000 ORDER BY sale_price ASC LIMIT 10",
+    "rows": 10
   },
   {
     "message": "Which wrist watches have the biggest discount?",
     "route": "product_search",
-    "answer": "The “SVM Navratri Special 7 Analog Watch – For Girls, Women” has the biggest discount at 90.2 % (sale price ₹244, retail ₹2,499).",
-    "sql": "SELECT name, brand, sale_price, retail_price, discount_pct, rating, url FROM products WHERE subcategory = 'Wrist Watches' AND discount_pct IS NOT NULL ORDER BY discount_pct DESC LIMIT 10",
+    "answer": "The “SVM Navratri Special 7 Analog Watch – For Girls, Women” has the biggest discount at 90.2% (sale price ₹244, retail ₹2,499).",
+    "sql": "SELECT name, brand, sale_price, retail_price, discount_pct, rating, url FROM products WHERE subcategory = 'Wrist Watches' ORDER BY discount_pct DESC LIMIT 10",
     "rows": 10
   },
   {

@@ -1,7 +1,7 @@
 {
   "model": "openai/gpt-oss-120b",
   "questions": 25,
-  "execution_accuracy": 0.92,
+  "execution_accuracy": 0.88,
   "cases": [
     {
       "question": "How many products are in the Footwear category?",
@@ -18,7 +18,7 @@
     {
       "question": "What is the average sale price of women's footwear?",
       "correct": false,
-      "sql": "SELECT AVG(sale_price) AS avg_sale_price FROM products WHERE category = 'Footwear' AND subcategory LIKE '%women%'",
+      "sql": "SELECT AVG(sale_price) AS avg_sale_price FROM products WHERE category = 'Footwear' AND (subcategory LIKE '%Women%' OR name LIKE '%women%')",
       "error": null
     },
     {
@@ -59,8 +59,8 @@
     },
     {
       "question": "How many tablet accessories cost less than 300 rupees?",
-      "correct": true,
-      "sql": "SELECT COUNT(*) AS n_products FROM products WHERE category = 'Mobiles & Accessories' AND (subcategory LIKE '%tablet%' OR name LIKE '%tablet%') AND sale_price < 300",
+      "correct": false,
+      "sql": "SELECT COUNT(*) AS n_products FROM products WHERE category = 'Mobiles & Accessories' AND subcategory LIKE '%tablet%' AND sale_price < 300",
       "error": null
     },
     {
@@ -72,7 +72,7 @@
     {
       "question": "Which category has the most products?",
       "correct": true,
-      "sql": "SELECT category, COUNT(*) AS product_count FROM products GROUP BY category ORDER BY product_count DESC LIMIT 1",
+      "sql": "SELECT category, COUNT(*) AS n_products FROM products GROUP BY category ORDER BY n_products DESC LIMIT 1",
       "error": null
     },
     {
