@@ -6,38 +6,19 @@ A chatbot for an online shop that first **routes** each message with
 | Route | Handler |
 |---|---|
 | **FAQ** (returns, delivery, payments…) | Retrieve the closest FAQ entries from **Chroma**, let the LLM answer only from them |
-| **Product search** | **Text-to-SQL**: the LLM writes a SQLite query over a catalogue of 19,591 real products, the query runs read-only, the LLM summarises the rows |
-| **Small talk** | Short friendly reply |
-| **Off-topic** | Polite refusal, no LLM call |
+| **Product search** | **Text-to-SQL** (`scripts/eval_sql.py`, 25 questions with hand-written gold queries in
+`data/sql_eval.csv`, compared by query *results*, not SQL text), with `openai/gpt-oss-120b` on Groq:
 
-Built with Python, Streamlit, semantic-router, ChromaDB, SQLite and any OpenAI-compatible LLM
-(Groq's free `openai/gpt-oss-120b` by default).
+| Run | Execution accuracy |
+|---|---|
+| 1 | 92% (23 / 25) |
+| 2 | 88% (22 / 25) |
 
-![App screenshot](docs/screenshot.png)
-
-## Why route first?
-
-Routing by embedding similarity takes a few milliseconds, costs nothing and is deterministic.
-The LLM is only called once the bot knows *what kind* of question it is, so each handler gets a
-focused prompt, and off-topic questions never reach the LLM at all.
-
-## Results
-
-**Routing** (`scripts/eval_router.py`, results in `reports/router_eval.json`):
-
-| | Queries | Accuracy |
-|---|---|---|
-| Tuning set (`data/route_eval.csv`) | 115 | 93.0% |
-| **Held-out test set** (`data/route_test.csv`) | 48 | **93.8%** |
-
-Per-route recall on the test set: FAQ 94%, product search 100%, small talk 100%, off-topic 67%.
-The tuning set was used while designing the routes (the off-topic guard route was added after
-reading its errors), so only the separate test set, written afterwards and scored once, gives an
-unbiased number. 48 queries is a small sample, so read it as "roughly 9 in 10", not a precise figure.
-
-**Text-to-SQL**: `scripts/eval_sql.py` scores execution accuracy on 25 questions with hand-written
-gold queries (`data/sql_eval.csv`), comparing query *results*, not SQL text. It needs an LLM key,
-so no score is committed yet: run it with your key to get one for your model.
+The model is not fully deterministic even at temperature 0, so two runs differ by one question.
+The misses are filters that are too loose, for example `subcategory LIKE '%Men%'`, which also
+matches "Women's Footwear". Latest run, with every generated query: `reports/sql_eval.json`.
+Sample end-to-end replies: `reports/bot_samples.json`. Both come from the manual *LLM evaluation*
+workflow, which reads the `GROQ_API_KEY` repository secret.
 
 ## How it works
 
