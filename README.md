@@ -11,7 +11,7 @@ A chatbot for an online shop that first **routes** each message with
 | **Off-topic** | Polite refusal, no LLM call |
 
 Built with Python, Streamlit, semantic-router, ChromaDB, SQLite and any OpenAI-compatible LLM
-(Groq's free `llama-3.3-70b-versatile` by default).
+(Groq's free `openai/gpt-oss-120b` by default).
 
 ![App screenshot](docs/screenshot.png)
 
