@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sys
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -41,7 +42,8 @@ def main():
         except Exception as e:  # invalid SQL counts as a miss
             sql, ok, err = locals().get("sql", ""), False, str(e)
         rows.append({"question": q, "correct": ok, "sql": sql, "error": err})
-        print(("✓" if ok else "✗"), q)
+        print(("✓" if ok else "✗"), q, "|", sql, flush=True)
+        time.sleep(2)  # stay under free-tier rate limits
     acc = sum(r["correct"] for r in rows) / len(rows)
     report = {"model": llm.settings.model, "questions": len(rows), "execution_accuracy": round(acc, 3), "cases": rows}
     (ROOT / "reports" / "sql_eval.json").write_text(json.dumps(report, indent=2))
